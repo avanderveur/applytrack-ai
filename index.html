@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ApplyTrack AI</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-icon">AT</div>
+
+        <div>
+          <h1>ApplyTrack AI</h1>
+          <p>Smart Job Search Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard navigation">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#add-application" class="nav-link">Add Application</a>
+        <a href="#applications" class="nav-link">Applications</a>
+        <a href="#insights" class="nav-link">AI Insights</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="sidebar-card-label">Project Goal</p>
+        <p>
+          Track applications, follow-ups, interviews, offers, and job search momentum in one organized dashboard.
+        </p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="hero-panel" id="dashboard">
+        <div class="hero-text">
+          <p class="eyebrow">Career Tech Portfolio Project</p>
+
+          <h2>Organize every job application like a pro.</h2>
+
+          <p>
+            ApplyTrack AI helps job seekers track applications, follow-up dates, pay ranges,
+            interview progress, priorities, and job search performance.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button class="primary-button" id="scrollToFormButton" type="button">
+            Add New Application
+          </button>
+
+          <button class="secondary-button" id="exportCsvButton" type="button">
+            Export CSV
+          </button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Job search statistics">
+
+        <article class="stat-card">
+          <p class="stat-label">Total Applications</p>
+          <h3 id="totalApplications">0</h3>
+          <span>All saved jobs</span>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Active Leads</p>
+          <h3 id="activeApplications">0</h3>
+          <span>Applied, saved, or reviewing</span>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Interviews</p>
+          <h3 id="interviewCount">0</h3>
+          <span>Jobs in interview stage</span>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Offers</p>
+          <h3 id="offerCount">0</h3>
+          <span>Opportunities won</span>
+        </article>
+
+        <article class="stat-card urgent-card">
+          <p class="stat-label">Follow-Ups Due</p>
+          <h3 id="followUpCount">0</h3>
+          <span>Due today or overdue</span>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Average Pay Target</p>
+          <h3 id="averagePay">$0</h3>
+          <span>Estimated from pay ranges</span>
+        </article>
+
+      </section>
+
+      <section class="content-grid">
+
+        <section class="form-panel" id="add-application">
+          <div class="section-heading">
+            <p class="eyebrow">Application Intake</p>
+            <h2>Add a Job Application</h2>
+            <p>
+              Enter the job details below. Your application will be saved in your browser using local storage.
+            </p>
+          </div>
+
+          <form id="jobForm">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="companyName">Company Name</label>
+                <input type="text" id="companyName" placeholder="Example: Target" required>
+              </div>
+
+              <div class="form-group">
+                <label for="jobTitle">Job Title</label>
+                <input type="text" id="jobTitle" placeholder="Example: Guest Advocate" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="industry">Industry</label>
+                <input type="text" id="industry" placeholder="Example: Retail, Tech, Healthcare">
+              </div>
+
+              <div class="form-group">
+                <label for="jobLocation">Location</label>
+                <input type="text" id="jobLocation" placeholder="Example: Stockton, CA or Remote">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="workType">Work Type</label>
+                <select id="workType">
+                  <option value="On-site">On-site</option>
+                  <option value="Remote">Remote</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="source">Job Source</label>
+                <select id="source">
+                  <option value="Handshake">Handshake</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Indeed">Indeed</option>
+                  <option value="Company Website">Company Website</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="salaryMin">Minimum Pay</label>
+                <input type="number" id="salaryMin" placeholder="Example: 20">
+              </div>
+
+              <div class="form-group">
+                <label for="salaryMax">Maximum Pay</label>
+                <input type="number" id="salaryMax" placeholder="Example: 28">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dateApplied">Date Applied</label>
+                <input type="date" id="dateApplied">
+              </div>
+
+              <div class="form-group">
+                <label for="followUpDate">Follow-Up Date</label>
+                <input type="date" id="followUpDate">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="status">Application Status</label>
+                <select id="status">
+                  <option value="Saved">Saved</option>
+                  <option value="Applied">Applied</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Offer">Offer</option>
+                  <option value="Rejected">Rejected</option>
+                  <option value="Ghosted">Ghosted</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="priority">Priority Level</label>
+                <select id="priority">
+                  <option value="High">High Priority</option>
+                  <option value="Medium">Medium Priority</option>
+                  <option value="Low">Low Priority</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="jobLink">Job Posting Link</label>
+              <input type="url" id="jobLink" placeholder="Paste job link here">
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea id="notes" placeholder="Add notes about requirements, schedule, pay, interview details, or why this job matters."></textarea>
+            </div>
+
+            <button class="primary-button full-width-button" type="submit">
+              Save Application
+            </button>
+
+          </form>
+        </section>
+
+        <aside class="insights-panel" id="insights">
+          <div class="section-heading">
+            <p class="eyebrow">AI-Style Insights</p>
+            <h2>Job Search Snapshot</h2>
+            <p>
+              This panel updates based on your saved applications.
+            </p>
+          </div>
+
+          <div class="insight-box">
+            <h3>Current Focus</h3>
+            <p id="focusInsight">
+              Add applications to generate job search insights.
+            </p>
+          </div>
+
+          <div class="insight-box">
+            <h3>Follow-Up Reminder</h3>
+            <p id="followUpInsight">
+              No follow-ups are due yet.
+            </p>
+          </div>
+
+          <div class="insight-box">
+            <h3>Strategy Tip</h3>
+            <p id="strategyInsight">
+              Track each application carefully so you know where to follow up and which jobs deserve the most attention.
+            </p>
+          </div>
+        </aside>
+
+      </section>
+
+      <section class="applications-panel" id="applications">
+        <div class="section-heading applications-heading">
+          <div>
+            <p class="eyebrow">Application Database</p>
+            <h2>Saved Job Applications</h2>
+            <p>
+              Search, filter, sort, review, and delete your saved applications.
+            </p>
+          </div>
+
+          <button class="danger-button" id="clearAllButton" type="button">
+            Clear All
+          </button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group search-control">
+            <label for="searchInput">Search</label>
+            <input type="search" id="searchInput" placeholder="Search company, title, location, or notes">
+          </div>
+
+          <div class="control-group">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+              <option value="All">All Statuses</option>
+              <option value="Saved">Saved</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Ghosted">Ghosted</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="priorityFilter">Priority</label>
+            <select id="priorityFilter">
+              <option value="All">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sortSelect">Sort By</label>
+            <select id="sortSelect">
+              <option value="newest">Newest Added</option>
+              <option value="oldest">Oldest Added</option>
+              <option value="followUp">Follow-Up Date</option>
+              <option value="priority">Priority</option>
+              <option value="payHigh">Highest Pay</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">📋</div>
+          <h3>No applications saved yet.</h3>
+          <p>
+            Add your first job application to start building your job search dashboard.
+          </p>
+        </div>
+
+        <div class="job-list" id="jobList" aria-live="polite"></div>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
