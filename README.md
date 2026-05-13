@@ -12,7 +12,7 @@ The dashboard allows users to enter job application details, save them locally, 
 
 View the live project here:
 
-Paste your GitHub Pages link here later
+(https://avanderveur.github.io/applytrack-ai/)
 
 ## Screenshots
 
